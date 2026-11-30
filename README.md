@@ -24,7 +24,4 @@
 ## Testing and notes
 Open Developer Tools → Console to see the A3/A4/A5 output. Try an invalid email or leave a required field blank to test built-in browser validation. The form is a demonstration only; it does not send or store messages.
 
-The HTML expects `images/profile.jpg`. Add your profile picture in an `images` folder with that exact filename.
 
-## GitHub
-Keep `index.html`, `style.css`, `script.js`, `README.md`, and the `images` folder in the repository's top-level project directory. Enable GitHub Pages if a live link is required.
