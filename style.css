@@ -322,3 +322,78 @@ h1 {
 .send-button:hover { filter: brightness(1.08); }
 .form-note, .form-status { margin: 0; }
 .form-status { color: var(--accent); font-weight: 700; }
+
+
+/* JavaScript assignment additions */
+.time-greeting { margin: .8rem 0 .7rem; color: var(--accent); font-weight: 750; }
+.utility-button, .remove-goal {
+  border: 1px solid var(--accent); border-radius: .65rem; padding: .6rem .9rem;
+  background: var(--accent); color: var(--accent-ink); font: inherit; font-weight: 800; cursor: pointer;
+}
+.utility-button:hover, .remove-goal:hover { filter: brightness(1.08); }
+.utility-button:focus-visible, .remove-goal:focus-visible, .project-card:focus-visible, .back-to-top:focus-visible {
+  outline: 3px solid var(--accent); outline-offset: 3px;
+}
+.project-card { cursor: pointer; transition: border-color .2s ease, transform .2s ease; }
+.project-card:hover { transform: translateY(-2px); }
+.project-card.active { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(112,225,207,.18); }
+.card-extra { padding: .8rem; border-left: 3px solid var(--accent); background: rgba(112,225,207,.08); border-radius: .35rem; }
+.card-extra[hidden] { display: none; }
+.interactive-panel { grid-column: 1 / -1; }
+.list-entry { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1rem; }
+.list-entry input {
+  flex: 1 1 220px; min-width: 0; padding: .75rem .85rem; border: 1px solid var(--border);
+  border-radius: .65rem; background: #0c1725; color: var(--ink); font: inherit;
+}
+.list-entry input:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.goal-list { padding-left: 0 !important; list-style: none; }
+.goal-list li {
+  display: flex; align-items: center; justify-content: space-between; gap: .8rem;
+  margin: .55rem 0; padding: .7rem .85rem; background: var(--surface-light);
+  border: 1px solid var(--border); border-radius: .65rem;
+}
+.goal-list li span { overflow-wrap: anywhere; }
+.remove-goal { padding: .35rem .65rem; font-size: .85rem; }
+.like-row { display: flex; align-items: center; flex-wrap: wrap; gap: .8rem; margin-top: 1rem; }
+.character-count { margin: .2rem 0 0; color: var(--muted); font-size: .85rem; }
+.character-count.near-limit { color: #ff7777; font-weight: 800; }
+.back-to-top {
+  position: fixed; right: 1.2rem; bottom: 1.2rem; z-index: 10; display: none;
+  border: 0; border-radius: 999px; padding: .7rem 1rem; background: var(--accent);
+  color: var(--accent-ink); font: inherit; font-weight: 800; cursor: pointer;
+  box-shadow: 0 5px 20px rgba(0,0,0,.25);
+}
+.back-to-top.visible { display: block; }
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+
+/* B2: Dark mode colors are defined in CSS, not JavaScript. */
+body.dark {
+  --ink: #e8edf4; --muted: #a5b2c2; --background: #05080d; --surface: #0b111a;
+  --surface-light: #121d2a; --accent: #8be9d7; --accent-ink: #06201b; --border: #263648;
+  background: var(--background); color: var(--ink);
+}
+body.dark .site-header { background: radial-gradient(ellipse at top right,#142b36 0%,#090f18 52%,#05080d 100%); border-color: var(--border); }
+body.dark .site-nav a { color: var(--ink); }
+body.dark .site-nav a:hover, body.dark .site-nav a[aria-current="page"] { background: var(--accent); color: var(--accent-ink); }
+body.dark .panel { background: var(--surface); border-color: var(--border); }
+body.dark .project-card { background: linear-gradient(145deg,#121d2a,#080e16); border-color: var(--border); }
+body.dark .project-card.active { border-color: var(--accent); }
+body.dark .card-extra, body.dark .goal-list li { background: #101b27; border-color: var(--border); }
+body.dark .form-field input, body.dark .form-field select, body.dark .form-field textarea,
+body.dark .list-entry input { background: #070d15; color: var(--ink); border-color: var(--border); }
+body.dark .form-field label { color: var(--ink); }
+body.dark .form-field input::placeholder { color: var(--muted); }
+body.dark .site-footer { background: #05080d; color: var(--muted); border-color: var(--border); }
+body.dark .utility-button, body.dark .remove-goal, body.dark .send-button, body.dark .back-to-top {
+  background: var(--accent); color: var(--accent-ink);
+}
+body.dark .project-tag { background: rgba(139,233,215,.12); color: var(--accent); }
+@media (max-width: 520px) {
+  .list-entry { flex-direction: column; }
+  .list-entry .utility-button { width: 100%; }
+  .goal-list li { align-items: flex-start; }
+}
+

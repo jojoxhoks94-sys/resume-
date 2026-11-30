@@ -14,6 +14,8 @@
         <p class="eyebrow">COMPUTER SCIENCE • GAME DEVELOPMENT</p>
         <h1>Jordan Hooks</h1>
         <p class="tagline">Computer Science Student | Football Player | Resident Assistant</p>
+<p id="time-greeting" class="time-greeting" aria-live="polite">Welcome to my portfolio!</p>
+<button type="button" id="theme-toggle" class="utility-button">Switch to Dark Mode</button>
       </div>
       <img class="profile-photo" src="images/profile.jpg" alt="Jordan Hooks receiving a certificate at a university ceremony">
     </div>
@@ -79,12 +81,30 @@
       </ul>
     </section>
 
+    <section id="interactive-goals" class="panel interactive-panel">
+      <p class="section-kicker">KEEP GROWING</p>
+      <h2>My Learning Goals</h2>
+      <p class="section-intro">Add a skill or goal you would like to work toward.</p>
+      <div class="list-entry">
+        <label class="visually-hidden" for="goal-input">New learning goal</label>
+        <input type="text" id="goal-input" placeholder="Enter a learning goal">
+        <button type="button" id="add-goal" class="utility-button">Add Goal</button>
+      </div>
+      <p id="goal-feedback" class="form-note" role="status" aria-live="polite"></p>
+      <ul id="goal-list" class="goal-list" aria-label="Learning goals"></ul>
+      <div class="like-row">
+        <button type="button" id="like-button" class="utility-button">Like this portfolio</button>
+        <span id="like-count" aria-live="polite">Likes: 0</span>
+      </div>
+    </section>
+
     <section id="projects" class="panel projects-panel">
       <p class="section-kicker">SELECTED WORK</p>
       <h2>Project Gallery</h2>
       <p class="section-intro">A look at my coursework, interests, and the projects I want to keep building.</p>
       <div class="project-grid">
         <article class="project-card project-feature">
+          <p class="card-extra" hidden>I built this site to introduce my education, experience, skills, and goals while practicing semantic HTML and responsive CSS.</p>
           <span class="project-number">01 / PORTFOLIO</span>
           <div class="project-icon" aria-hidden="true">&lt;/&gt;</div>
           <h3>Resume Website</h3>
@@ -92,6 +112,7 @@
           <span class="project-tag">HTML • CSS</span>
         </article>
         <article class="project-card">
+          <p class="card-extra" hidden>I am interested in learning how game mechanics, storytelling, art, and programming come together to create interactive experiences.</p>
           <span class="project-number">02 / GAME DESIGN</span>
           <div class="project-icon" aria-hidden="true">✦</div>
           <h3>Game Development</h3>
@@ -99,6 +120,7 @@
           <span class="project-tag">Design • Ideas</span>
         </article>
         <article class="project-card">
+          <p class="card-extra" hidden>This coursework helps me practice accessible page structure, working links, images, forms, and JavaScript interactions.</p>
           <span class="project-number">03 / COURSEWORK</span>
           <div class="project-icon" aria-hidden="true">⌘</div>
           <h3>Web Page Practice</h3>
@@ -106,6 +128,7 @@
           <span class="project-tag">Web • Learning</span>
         </article>
         <article class="project-card">
+          <p class="card-extra" hidden>My next goal is to build a small playable project and keep improving my programming and design skills.</p>
           <span class="project-number">04 / NEXT STEP</span>
           <div class="project-icon" aria-hidden="true">＋</div>
           <h3>Future Project</h3>
@@ -148,6 +171,7 @@
           <label for="message">Message <span aria-hidden="true">*</span></label>
           <textarea id="message" name="message" rows="6" minlength="10" maxlength="1000" required></textarea>
           <small>Enter between 10 and 1,000 characters.</small>
+<p id="character-count" class="character-count" aria-live="polite">0 / 1000 characters</p>
         </div>
         <div class="form-actions form-field-full">
           <button type="submit" class="send-button">Send Message</button>
@@ -158,19 +182,12 @@
     </section>
   </main>
 
-  <footer class="site-footer">
+  <button type="button" id="back-to-top" class="back-to-top" aria-label="Back to top">↑ Top</button>
+
+  <footer class="site-footer" id="site-footer">
     <p>© 2026 Jordan Hooks. All rights reserved.</p>
   </footer>
 
-  <script>
-    // Demo behavior: let the browser validate fields, then prevent page navigation.
-    const contactForm = document.getElementById("contact-form");
-    const formStatus = document.getElementById("form-status");
-    contactForm.addEventListener("submit", function (event) {
-      event.preventDefault();
-      formStatus.textContent = "Your form passed browser validation. This demo does not send or store messages.";
-      contactForm.reset();
-    });
-  </script>
+  <script src="script.js" defer></script>
 </body>
 </html>
